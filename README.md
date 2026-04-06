@@ -35,7 +35,7 @@ Users should be able to:
 ### Links
 
 - Solution URL: https://github.com/AbdoWael2003/REST-Countries-API-with-color-theme-switcher-challenge
-- Live Site URL: https://abdo-wael-2003.github.io/REST-Countries-API-with-color-theme-switcher-challenge/
+- Live Site URL: https://AbdoWael2003.github.io/REST-Countries-API-with-color-theme-switcher-challenge/
 
 ## My process
 
