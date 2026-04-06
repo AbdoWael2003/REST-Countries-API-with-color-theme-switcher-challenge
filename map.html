@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>map</title>
+    
+
+    <style>
+        .map {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id='map' class="map">
+        <img src="" alt="">
+    </div>
+
+    <script>
+
+        function getCountryFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('country');
+        }
+
+        function highlightCountry(countryName) {
+            geojsonLayer.eachLayer(layer => {
+                if (layer.feature.properties.name === countryName) {
+                    layer.setStyle({
+                        fillColor: 'red',
+                        fillOpacity: 0.3
+                    });
+                    // 🔥 Zoom to country
+                    map.fitBounds(layer.getBounds(), {
+                        padding: [150, 150] // optional spacing around the country
+                    });
+                }
+            });
+        }
+
+
+        
+        let map = L.map('map').setView([20, 0], 2);
+        
+        dark_map_link = 'https://api.maptiler.com/maps/satellite-v4/{z}/{x}/{y}.jpg?key=mNUL2tqcXeJw0jbeLwtc'
+        dark_map_attribution = '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
+
+        light_map_link = 'https://api.maptiler.com/maps/streets-v4/{z}/{x}/{y}.png?key=mNUL2tqcXeJw0jbeLwtc'
+        light_map_attribution = '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
+        const params = new URLSearchParams(window.location.search);
+        const is_dark = params.get('is_dark');
+
+        selected_map_link = null
+        selected_map_attribution = null
+
+        if (is_dark == 'true') {
+            selected_map_link = dark_map_link
+            selected_map_attribution = dark_map_attribution
+        } else {
+            selected_map_link = light_map_link
+            selected_map_attribution = light_map_attribution
+        }
+
+        L.tileLayer(selected_map_link, {
+            attribution: selected_map_attribution
+        }).addTo(map);
+
+        let geojsonLayer;
+
+        fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json')
+        .then(res => res.json())
+        .then(data => {
+
+            geojsonLayer = L.geoJSON(data, {
+                style: {
+                    color: '#111',
+                    weight: 0.5,
+                    fillColor: '#ccc',
+                    fillOpacity: 0.1
+                }
+            }).addTo(map);
+
+            const country = getCountryFromURL();
+            if (country) {
+                highlightCountry(country);
+            }
+
+        });
+
+
+    </script>
+</body>
+</html>

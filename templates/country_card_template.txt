@@ -1,0 +1,14 @@
+<article class="country-card">
+    <div class="flag-container">
+        <img src="flag_path_link_param" alt="Flag of country_name_param">
+    </div>
+    <div class="card-content">
+        <h2 class="country-name">
+            <!-- Connecting the whole card via pseudo-element here -->
+            <a href="nav-link_param" class="card-link">country_name_param</a>
+        </h2>
+        <p><strong>Population:</strong> population_param</p>
+        <p><strong>Region:</strong> region_param</p>
+        <p><strong>Capital:</strong> capital_param</p>
+    </div>
+</article>

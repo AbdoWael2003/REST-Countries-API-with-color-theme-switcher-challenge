@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REST Countries API - Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="detail_styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Where in the world?</h1>
+            <button id="theme-toggle" class="theme-toggle">
+                <span class="icon"></span>
+                <span class="text">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content container detail-page">
+        <!-- The back button -->
+        <button onclick="back()" class="back-button">
+            <span class="icon">&larr;</span> Back
+        </button>
+
+        <!-- We wrap the detail in a container so you can populate it later -->
+        <section class="country-detail-container" id="country-detail">
+            <!-- Hardcoded HTML matching your design image (Belgium) -->
+            <div class="detail-flag">
+                <img src="https://flagcdn.com/w320/be.png" alt="Flag of Belgium" id="detail-flag-img">
+            </div>
+            
+            <div class="detail-content">
+                <h2 id="detail-name">Belgium</h2>
+                
+                <div class="detail-stats">
+                    <!-- Left Column -->
+                    <div class="stat-col">
+                        <p><strong>Native Name:</strong> <span id="detail-native-name">België</span></p>
+                        <p><strong>Population:</strong> <span id="detail-population">11,319,511</span></p>
+                        <p><strong>Region:</strong> <span id="detail-region">Europe</span></p>
+                        <p><strong>Sub Region:</strong> <span id="detail-sub-region">Western Europe</span></p>
+                        <p><strong>Capital:</strong> <span id="detail-capital">Brussels</span></p>
+                    </div>
+                    <!-- Right Column -->
+                    <div class="stat-col">
+                        <p><strong>Top Level Domain:</strong> <span id="detail-tld">.be</span></p>
+                        <p><strong>Currencies:</strong> <span id="detail-currencies">Euro</span></p>
+                        <p><strong>Languages:</strong> <span id="detail-languages">Dutch, French, German</span></p>
+                    </div>
+                </div>
+
+                <!-- Borders -->
+                <div class="border-countries">
+                    <strong>Border Countries:</strong>
+                    <div class="tags" id="detail-borders">
+                        <!-- e.g. -->
+                        <!-- <a href="detail.html?country=France" class="border-btn">France</a>
+                        <a href="detail.html?country=Germany" class="border-btn">Germany</a>
+                        <a href="detail.html?country=Netherlands" class="border-btn">Netherlands</a> -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <iframe class="country-map" src="map.html" frameborder="0"></iframe>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="models.js"></script>
+    <script src="theme_toggling.js"></script>
+    <script src="detail.js"></script>
+    
+</body>
+</html>
