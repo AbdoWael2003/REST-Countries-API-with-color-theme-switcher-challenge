@@ -11,7 +11,7 @@ const createCountryCardHTML = (countryData, index) => {
         </div>
         <div class="card-content">
             <h2 class="country-name">
-                <a href="detail.html?country=${countryData.name}&index=${index}&visited=false" class="card-link">${countryData.name}</a>
+                <a href="detail.html?country=${countryData.name}&index=${index}" class="card-link">${countryData.name}</a>
             </h2>
             <p><strong>Population:</strong> ${countryData.population.toLocaleString()}</p>
             <p><strong>Region:</strong> ${countryData.region}</p>

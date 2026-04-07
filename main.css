@@ -416,4 +416,10 @@ html:not([data-theme="dark"]) .search-icon {
     text-align: center;
     margin-top: 40px;
     color: var(--text-color);
+    > a {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: larger;
+    }
 }

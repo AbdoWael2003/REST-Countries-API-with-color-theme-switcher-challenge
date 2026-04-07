@@ -4,16 +4,10 @@ $(document).ready(() => {
     // e.g. "?country=Germany" -> "Germany"
     const params = new URLSearchParams(window.location.search);
     const countryName = params.get('country');
-    const is_visited = params.get('visited');
 
     // console.log("Attempting to load detail page for:", countryName);
     // console.log("current URL = ", window.location.href)
-    if(is_visited == 'false')
-    {
-        stack_of_countries = JSON.parse(localStorage.getItem('stack_of_countries'))
-        stack_of_countries.push(window.location.href.replace('&visited=false', '&visited=true'))
-        localStorage.setItem('stack_of_countries', JSON.stringify(stack_of_countries))
-    }
+
 
     const is_dark = localStorage.getItem('isDarkTheme')
     $('.country-map').attr('src',`map.html?country=${countryName}&is_dark=${is_dark}`)
@@ -52,7 +46,7 @@ $(document).ready(() => {
         country_name = country.name
         country_index = country.index
 
-        $('#detail-borders').append(`<a href="detail.html?country=${country_name}&index=${country_index}&visited=false" class="border-btn">${border}</a>`)
+        $('#detail-borders').append(`<a href="detail.html?country=${country_name}&index=${country_index}" class="border-btn">${border}</a>`)
     })
 
     // console.log(current_country)
@@ -76,15 +70,5 @@ $(document).ready(() => {
 });
 
 function back() {
-    
-    stack_of_countries = JSON.parse(localStorage.getItem('stack_of_countries'))
-    stack_of_countries.pop()
-    if(stack_of_countries.length === 0)
-    {
-        window.location.href = 'index.html'
-    }
-    else {
-        window.location.href = stack_of_countries[stack_of_countries.length - 1]
-    }
-    localStorage.setItem('stack_of_countries', JSON.stringify(stack_of_countries))
+    window.history.back();
 }
